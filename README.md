@@ -54,8 +54,8 @@ Sistema.Utilidades/      → Constantes, inicialización de roles y superusuario
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/tu-usuario/tu-repo.git
-   cd tu-repo
+   git clone https://github.com/DiehoOrt/Sistema-de-Gesti-n-de-Inventario-y-Ventas.git
+   cd repo
    ```
 
 2. Copia el archivo de ejemplo y completa tus valores:
