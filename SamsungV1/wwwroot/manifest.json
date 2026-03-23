@@ -1,0 +1,19 @@
+{
+  "name": "Samsung DBV3 App",
+  "short_name": "Samsung DB",
+  "description": "Sistema de gestión Samsung V3",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f2937",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ]
+}
+

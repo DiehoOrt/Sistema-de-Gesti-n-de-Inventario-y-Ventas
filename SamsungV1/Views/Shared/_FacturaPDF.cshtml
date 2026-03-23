@@ -1,0 +1,121 @@
+﻿@model dynamic
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Factura #@Model.Numero</title>
+    <link href="~/css/facturaPDF.css" rel="stylesheet" />
+
+</head>
+<body>
+    
+    <div id="acciones" class="no-print" style="text-align: center; margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+        <button id="btn-generar-pdf" class="boton azul">
+            Descargar PDF
+        </button>
+        <button onclick="window.print()" class="boton verde">
+            Imprimir
+        </button>
+        <button onclick="window.close()" class="boton rojo">
+             Cerrar
+        </button>
+    </div>
+
+    
+    <div class="header">
+        <h1>FACTURA</h1>
+        <p>Samsung Store</p>
+    </div>
+
+    <div class="info">
+        <div class="info-row">
+            <span class="info-label">Número de Factura:</span>
+            <span>@Model.Numero</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Fecha:</span>
+            <span>@Model.FechaEmision</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Cliente:</span>
+            <span>@Model.Cliente</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Vendedor:</span>
+            <span>@Model.Usuario</span>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detalle in Model.Detalles)
+            {
+                <tr>
+                    <td>@detalle.Producto</td>
+                    <td>@detalle.Cantidad</td>
+                    <td>$@string.Format("{0:0.00}", detalle.PrecioUnitario)</td>
+                    <td>$@string.Format("{0:0.00}", detalle.Subtotal)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="total">
+        <p>Total: $@string.Format("{0:0.00}", Model.Total)</p>
+    </div>
+
+    <div class="footer">
+        <p>Gracias por su compra</p>
+        <p>Samsung Store • info@samsungstore.com • (503) 2222-3333</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const opt = {
+                margin: 10,
+                filename: 'Factura_@(Model.Numero).pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            function generarPDF() {
+                document.getElementById('acciones').style.display = 'none';
+                html2pdf().set(opt).from(document.body).save().then(function() {
+                    document.getElementById('acciones').style.display = 'block';
+                });
+            }
+
+            document.getElementById('btn-generar-pdf').addEventListener('click', generarPDF);
+
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('auto') === 'pdf') {
+                setTimeout(generarPDF, 1000);
+            }
+        });
+
+       
+        window.addEventListener('beforeprint', function() {
+            document.getElementById('acciones').style.display = 'none';
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.getElementById('acciones').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

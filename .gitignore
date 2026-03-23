@@ -1,0 +1,35 @@
+## Build output
+bin/
+obj/
+
+## User-specific files
+*.user
+*.suo
+.vs/
+
+## Configuración local con datos sensibles (NO subir)
+appsettings.Development.json
+appsettings.Local.json
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+## Secrets
+secrets.json
+
+## Imágenes subidas por usuarios
+**/wwwroot/imagenes/productos/*.jpg
+**/wwwroot/imagenes/productos/*.png
+**/wwwroot/imagenes/productos/*.jpeg
+**/wwwroot/imagenes/productos/*.webp
+
+## Publicación
+**/publish/
+**/PublishProfiles/
+
+## Logs
+*.log
+logs/
+
+## OS
+.DS_Store
+Thumbs.db
